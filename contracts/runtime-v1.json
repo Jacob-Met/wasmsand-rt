@@ -1,0 +1,33 @@
+{
+  "schema": "wsand-runtime-contract-v1",
+  "abi": "wasi_snapshot_preview1",
+  "entrypoint": {"name": "_start", "parameters": [], "results": []},
+  "module": {"format": "validated WebAssembly binary", "maximum_bytes": 1048576, "serialized_engine_artifacts": false},
+  "limits": {
+    "fuel": {"default": 100000, "minimum": 1, "maximum": 10000000, "scope": "shared by start section and exported entrypoint"},
+    "memory_bytes": {"default": 1048576, "maximum": 16777216, "scope": "guest linear memory; not process RSS"},
+    "virtual_fds": {"default": 0, "minimum": 0, "maximum": 2, "scope": "discard-only stdout and stderr sinks"},
+    "memories": 1,
+    "tables": 1,
+    "table_elements": 4096,
+    "instances": 1,
+    "iovecs_per_write": 64
+  },
+  "imports": {
+    "fd_write": {"parameters": ["i32", "i32", "i32", "i32"], "results": ["i32"], "effect": "validate guest ranges, discard bytes, write count to guest memory"},
+    "fd_close": {"parameters": ["i32"], "results": ["i32"], "effect": "close an enabled virtual descriptor for this run"}
+  },
+  "errno": {"success": 0, "bad_descriptor": 8, "bad_guest_address": 21, "invalid_argument": 28},
+  "ambient_capabilities": [],
+  "lifecycle": ["validate binary under owning engine", "validate limits before store allocation", "create fresh store and descriptors", "instantiate without ambient imports", "execute start section with shared fuel", "resolve typed _start export", "execute _start once with remaining fuel", "drop all mutable per-run state"],
+  "evidence": {
+    "smoke_schema": "wsand-smoke-v1",
+    "benchmark_schema": "wsand-bench-v1",
+    "hardware_target": "AMD EPYC",
+    "cold_instance_target_p99_ns": 200000,
+    "prepared_module_cold_instance": "fresh store, resources, linker instance, start section and entrypoint lookup; excludes module preparation",
+    "end_to_end": "new engine and linker, module preparation, fresh instantiation and guest execution",
+    "unknown_is_pass": false
+  },
+  "unproven": ["host process RSS enforcement", "host process CPU and wall-clock enforcement", "complete WASI Preview 1 compatibility", "WASI Preview 2 components", "host sandbox escape resistance", "hardware latency target"]
+}

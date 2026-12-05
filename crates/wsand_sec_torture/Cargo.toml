@@ -1,0 +1,12 @@
+[package]
+name = "wsand_sec_torture"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+wsand_core = { path = "../wsand_core" }
+wsand_det_vm = { path = "../wsand_det_vm" }
+wasmi = { version = "=0.46.0", default-features = false, features = ["std"] }
+wasmparser = "=0.262.0"
+wat = "=1.262.0"

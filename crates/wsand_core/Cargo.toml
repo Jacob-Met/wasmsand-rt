@@ -1,0 +1,11 @@
+[package]
+name = "wsand_core"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+wasmi = { version = "=0.46.0", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+wat = "=1.262.0"

@@ -1,0 +1,9 @@
+[package]
+name = "wsand_trace_replay"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[dev-dependencies]
+wasmi = { version = "=0.46.0", default-features = false, features = ["std"] }
+wat = "=1.262.0"

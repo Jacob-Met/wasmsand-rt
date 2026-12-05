@@ -1,0 +1,13 @@
+[package]
+name = "wsand_stack_guard"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[dependencies]
+wasmi = { version = "=0.46.0", default-features = false, features = ["std"] }
+wasm-encoder = { version = "=0.262.0", features = ["wasmparser"] }
+wasmparser = "=0.262.0"
+
+[dev-dependencies]
+wat = "=1.262.0"
