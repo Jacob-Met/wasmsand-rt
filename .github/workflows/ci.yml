@@ -18,5 +18,17 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y wabt
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-      - name: Run workspace tests
-        run: cargo test --workspace --locked
+      - name: Run workspace unit, integration, and doc tests
+        run: |
+          cargo test --workspace --locked --all-targets
+          cargo test --workspace --locked --doc
+      - name: Run examples and CLI smoke checks
+        run: |
+          cargo run --locked --example quickstart_sandbox
+          cargo run --locked --example cow_zygote_replay
+          cargo run --locked -p wsand_cli -- fixtures
+          cargo run --locked -p wsand_cli -- run crates/wsand_cli/fixtures/tiny.wat --fuel 10000
+      - name: Build Rustdoc without warnings
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --workspace --no-deps --locked

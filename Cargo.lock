@@ -359,6 +359,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "wasmsand-rt"
+version = "0.1.0"
+dependencies = [
+ "wat",
+ "wsand_abi_fence",
+ "wsand_cap_vfs",
+ "wsand_core",
+ "wsand_cow_reset",
+ "wsand_det_vm",
+ "wsand_sec_torture",
+ "wsand_stack_guard",
+ "wsand_trace_replay",
+]
+
+[[package]]
 name = "wast"
 version = "262.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"

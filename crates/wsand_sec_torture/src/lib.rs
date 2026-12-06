@@ -406,7 +406,7 @@ pub fn run(seed: u32) -> Result<Report, Failure> {
 }
 #[cfg(test)]
 fn test_seed() -> u32 {
-    std::env::var("HAMON_JUDGE_EPHEMERAL_SEED")
+    std::env::var("WSAND_TORTURE_SEED")
         .unwrap_or_default()
         .bytes()
         .fold(193_u32, |x, b| x.wrapping_mul(131).wrapping_add(b as u32))

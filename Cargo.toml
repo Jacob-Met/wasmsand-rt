@@ -1,7 +1,33 @@
+[package]
+name = "wasmsand-rt"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license = "Apache-2.0"
+description = "Deterministic fuel-metered WebAssembly capability sandbox with copy-on-write zygote reset and transcript replay"
+repository = "https://github.com/Jacob-Met/wasmsand-rt"
+homepage = "https://hamon.works"
+readme = "README.md"
+keywords = ["wasm", "webassembly", "sandbox", "deterministic", "wasi"]
+categories = ["wasm", "virtualization", "development-tools"]
+
 [workspace]
-members = ["crates/*"]
+members = [".", "crates/*"]
 resolver = "2"
 
 [workspace.package]
 edition = "2024"
 rust-version = "1.88"
+
+[dependencies]
+wsand_abi_fence = { path = "crates/wsand_abi_fence" }
+wsand_cap_vfs = { path = "crates/wsand_cap_vfs" }
+wsand_core = { path = "crates/wsand_core" }
+wsand_cow_reset = { path = "crates/wsand_cow_reset" }
+wsand_det_vm = { path = "crates/wsand_det_vm" }
+wsand_sec_torture = { path = "crates/wsand_sec_torture" }
+wsand_stack_guard = { path = "crates/wsand_stack_guard" }
+wsand_trace_replay = { path = "crates/wsand_trace_replay" }
+
+[dev-dependencies]
+wat = "=1.262.0"
